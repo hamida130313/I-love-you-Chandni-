@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen Chandni ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* পপ-আপ কার্ড সাইজ নরমাল করা হয়েছে */
+        #custom-popup {
+            position: fixed;
+            width: 85%;
+            max-width: 400px; /* বক্স সাইজ স্বাভাবিক করা হলো */
+            background: rgba(20, 0, 0, 0.98);
+            border: 2px solid #ff4d6d;
+            border-radius: 15px;
+            padding: 20px;
+            z-index: 1000;
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.5);
+            display: none;
+            animation: popupEntry 0.6s ease-out;
+        }
+
+        @keyframes popupEntry {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            max-height: 350px; 
+            overflow-y: auto;  
+            margin-bottom: 20px;
+            white-space: pre-wrap; 
+            color: #ffeef2;
+            padding-right: 10px;
+            text-align: left;
+        }
+
+        .popup-content::-webkit-scrollbar { width: 4px; }
+        .popup-content::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
+
+        .popup-btn {
+            background: #ff4d6d;
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .main-heart {
+            font-size: 80px;
+            color: #ff0000;
+            text-shadow: 0 0 40px #ff4d6d;
+            display: none;
+            z-index: 10;
+            animation: beat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1.1); }
+        }
+
+        .fountain-text {
+            position: absolute;
+            white-space: nowrap;
+            font-weight: bold;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 5;
+            text-align: center;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-popup">
+        <div class="popup-content" id="popup-text"></div>
+        <button class="popup-btn" id="nextBtn">পরের বার্তা ❤️</button>
+    </div>
+
+    <div class="main-heart" id="heartCenter">❤️</div>
+
+    <script>
+        const popup = document.getElementById('custom-popup');
+        const popupText = document.getElementById('popup-text');
+        const nextBtn = document.getElementById('nextBtn');
+        const heartCenter = document.getElementById('heartCenter');
+
+        let currentStep = 0;
+
+        const messages = [
+            "My Dear Chandni... ❤️",
+            `তোমাকে কতটা ভালোবাসি, সেটা হয়তো তুমি কখনও পুরোপুরি বুঝতে পারবে না 🥺
+আর আমি বোঝাতেও পারবো না এই ভালোবাসার গভীরতা।
+হয়তো আমার প্রতিটি নিঃশ্বাসে তোমার নাম লেখা আছে 💞
+কিন্তু তুমি সেটা কোনোদিনই শুনতে পাও না, চাঁদনি 😔
+তুমি আমার সুখের কারণ 😊
+তুমি আমার হাসিখুশি থাকার পেছনের একমাত্র মানুষ।
+তুমি না থাকলে আমার দিনগুলো ফাঁকা ফাঁকা লাগে 🌫️
+তখন মনে হয় জীবনে কিছুই নেই, চাঁদনি 💔
+একটা অপূর্ণতা প্রতিনিয়ত আমাকে ঘিরে থাকে 💭
+তোমার কথা মনে পড়লেই মনটা কেমন জানি হয়ে যায়।
+তোমাকে একনজর দেখার স্বপ্নেই আমার দিন কেটে যায় 🌙
+তুমি আমার অনুভব, আমার না বলা সব কথা 🤍
+আর সব থেকে বড় কথা—তুমি আমার শান্তি, চাঁদনি 🕊️
+তোমার সাথে কথা না হলে নিজেকে খুব অসহায় মনে হয় 🥀
+প্রতিমুহূর্তে তোমাকে অনুভব করি হৃদয়ের গভীরে 💓
+I miss you all the time…
+Without any reason…
+Without any condition… চাঁদনি ♾️
+তুমি হয়তো এখন দূরে আছো 🌍
+কিন্তু আমার ভালোবাসা সব সময় তোমার চারপাশে ঘুরে বেড়ায়।
+ছায়ার মতো নিঃশব্দে তোমাকে আগলে রাখে, চাঁদনি 🫶
+যতদিন বেঁচে আছি ততদিন তোমার happiness হয়ে থাকতে চাই ✨
+চুপচাপ, নিঃশব্দে—শুধু তোমার জন্য।
+খুব বেশি ভালোবাসি তোমায়, এবং সারাজীবন অপেক্ষা করবো তোমার জন্য চাঁদনি ❤️‍🩹🥺🥺`,
+            `তোমাকে ভালোবাসার পর, চাঁদনি 🌙
+আমি ধীরে ধীরে বুঝতে শিখলাম—
+একটা মানুষ আরেকটা মানুষকে ঠিক কতটা গভীরভাবে ভালোবাসতে পারে 💞
+তোমাকে ভালোবাসার পর আমি
+তোমাকে ছাড়া অন্য কিছুতে আর নিজের ভালো লাগা খুঁজে পাইনি 😔
+বরং আমার সব সুখ–দুঃখের মাঝেই
+তোমাকেই খুঁজে বেড়িয়েছি, চাঁদনি 🥺
+এখন তোমাকে ছাড়া
+আর কিছুই ভালো লাগে না…! 💔
+কারণ তুমি আমার অনুভব 🤍
+তুমি আমার অভ্যাস 🌸
+আর অজান্তেই তুমি আমার পুরো পৃথিবী, চাঁদনি ✨`,
+            `তোমাকে ভালোবাসি, চাঁদনি… ❤️
+তোমাকে হারিয়ে ফেলার ভয়টা সব সময় বুকের ভেতর লুকিয়ে রাখি 😔
+তুমি একটু কম কথা বললেই আমার ভীষণ অভিমান হয় 🥺
+তোমার মুখে অন্য কারো নাম শুনলে অজান্তেই হিংসা হয় 💔
+তোমার আদর না পেলে
+বুকের ভেতর কোথাও যেন কান্না জমে ওঠে 😢
+আসলে আমি তোমাকে খুব করে চাই 💞
+সব সময় কাছে চাই 🤍
+সবার চেয়ে বেশি আপন করে চাই, চাঁদনি 🌙
+তোমাকে ছাড়া তোমার কাছে আর কিছু চাওয়ার নেই ✨
+আমার আমি বলতে
+আমি শুধু তোমাকেই চাই, চাঁদনি… ♾️💓`,
+            `My Sweetheart 💕
+My love 💖,
+My life 🌍,
+My heart ❤️,
+My subconscious mind 🧠✨,
+My 7 minutes ⏳💫,
+My forever ♾️
+You’re the most special person in my life, Chandni 🌙🤍
+I love you so much, Chandni ❤️‍🔥💞`,
+            `I promise you 🥺
+Main sirf tera rahunga ❤️‍🔥
+Tujhse hai waada yeh mera 🤞💞
+Tu maang le muskura ke 😊🌸
+Mera pyar haq hai tera`,
+            `Madam ji… 🌸
+Mombati nahi jalti hai 🕯️❌
+Lighter ke bina 🔥
+Chand nahi chamakta hai 🌙❌
+Raat ke bina 🌌
+Toh hum kaise reh sakte hain…? 🥺
+Aapke bina… 💔💞`,
+            `আমি জানি না কোনটা ভালোবাসা… 🤍
+কিন্তু ঘুম থেকে উঠলেই সবার আগে তোমার কথাই মনে পড়ে 🌅💭
+সারাদিন শত কাজের ফাঁকে ফাঁকে ভাবি—তুমি কি করছ? 🥺
+শত চিন্তা এক মুহূর্তে দূর হয়ে যায় ✨
+তোমার সাথে মাত্র ১০ মিনিট কথা বললেই 😌💞
+মোট কথা,
+তোমার প্রতি আমার ভালোবাসা
+মুখে বলে বা লিখে পুরোটা প্রকাশ করা সম্ভব না… ✍️💔
+শুধু এটুকুই বলবো—
+অনেক, অনেক, অনেক ভালোবাসি তোমায়… ❤️‍🩹♾️`,
+            `জানো প্রিয়… 💕
+খুব ইচ্ছে করে তোমাকে শক্ত করে জড়িয়ে ধরি 🤗❤️
+ইচ্ছে করে তোমার পাশে বসে
+মন-প্রাণ ভরে তোমাকেই দেখি 👀💞
+ইচ্ছে করে তোমার হাত ধরে
+একসাথে পথ চলি 🚶‍♂️🚶‍♀️✨
+ইচ্ছে করে তোমার কাছে বসে
+মন উজাড় করে তোমার সাথে কথা বলি 🗣️🤍
+কিন্তু কিছু করার নেই 😔
+চাইলেও এই ইচ্ছেগুলো এখন পূরণ করতে পারি না…
+কারণ আমাদের যে
+Long distance relationship 🌍💔
+তবুও যাই হোক,
+দূরত্বের মাঝেও আমাদের ভালোবাসা
+ভীষণ সুন্দর… 💖♾️🌙`,
+            `Your message is my favorite notification 📱💌
+Your voice is my favorite sound 🎧💞
+Your smile is my happiness 😊❤️
+You are my favorite person ❤️‍🔥✨
+In the whole world 🌍💖
+❤❤❤❤`,
+            `Ya Allah 🤲✨
+meri mohabbat ko hamesha salamat rakhna 💞
+kyunki woh meri dil ki aakhri chahat hai… ❤️‍🩹
+🤍🌙🤲`,
+            `তুমি আমার পাগলি! 😜💞
+তুমি আমার কলিজা! ❤️‍🔥
+তুমি আমার মহারানী! 👑✨
+তুমি আমার বউ জান! 💍😘
+এই কথাগুলোর মাঝেই
+তুমি আমার সব… 🫶
+অনেক অনেক ভালোবাসি তোমাকে, জান 💖♾️`,
+            `এই পৃথিবীতে একটাই তুমি
+যাকে আমি পাগলের মতো ভালোবাসি… 🥺❤️‍🔥
+বিশ্বাস করো, প্রিয় 🤍
+হয়তো আমি তোমাকে সব সময় বোঝাতে পারি না
+কিন্তু সত্যি বলতে—
+আমি তোমাকে ছাড়া আর কাউকেই চাই না 💞
+কারণ আমি তোমাকে হারাতে চাই না 😔
+যেকোনো কিছুর বিনিময়ে হলেও
+আমার তোমাকেই লাগবে… ♾️
+কারণ তুমিই আমার দুর্বলতা 🫶
+তুমিই আমার শান্তি 🕊️
+আর তুমিই আমার মায়ায় জড়ানো
+সবচেয়ে সুন্দর ভালোবাসা… 💖🌙`,
+            `Pyar bhi tu ❤️
+Dost bhi tu 🤝💞
+Ek bhi tu ☝️
+Hazar bhi tu ♾️✨
+Gussa bhi tu 😠
+Mafi bhi tu 🤍🙏
+Meri iss zindagi ke safar mein
+kaafi hai tu… 🌍💖`,
+            `প্রিয় ভালোবাসা… 💕
+তুমি শুধু আমার ভালোবাসা নও,
+তুমি আমার চিরকালের সঙ্গী 🤝♾️
+তুমি আমার সুখ 😊
+তুমি আমার শান্তি 🕊️
+তুমি আমার প্রতিদিনের প্রার্থনা 🤲💞
+আমার হৃদয়ের সবচেয়ে পবিত্র অনুভূতি 🤍
+তুমি আমার সব… ❤️
+তোমাকে ছাড়া পৃথিবীটা ফাঁকা 🌫️
+তুমি আছো বলেই সব কিছু পরিপূর্ণ ✨
+তুমি আছো বলেই হয়তো
+পৃথিবীটা এতো সুন্দর 🌍💖`,
+            `কত সুন্দর তুমি 🌸✨
+প্রেমে পড়েছি আমি 💘🥰
+সুন্দর তোমার মন 🤍
+ভালোবেসে যাবো 💞
+আজীবন ♾️
+মায়াবী তোমার আঁখি 👀🌙
+দিও না আমায় ফাঁকি 🥺💔
+সুন্দর তোমার হাসি 😊💖
+আমি তোমাকে
+অনেক ভালোবাসি ❤️‍🔥♾️`,
+            `ভয় পেয়ো না জান 🥺💞
+দুনিয়া ছেড়ে দিতে রাজি আছি,
+তবুও তোমাকে কখনো ছাড়বো না…!! ❤️‍🔥♾️
+কারণ সত্যি কথা বলতে 🤍
+আমি তোমাকে ছাড়া আর অন্য কাউকে চাই না 🫶
+বিশ্বাস করো জান 💖
+কারণ তুমি আমার সেই সুখ 😊
+যাকে ঘিরে আমি
+সারাজীবন বাঁচতে চাই… 🌙💑✨`,
+            `তুমি আমার অনেক শখের খুঁজে পাওয়া এক নীল “প্রজাপতি” 🦋💙
+হাজার বছর তাকিয়ে থাকলেও
+তোমার প্রতি মায়া কোনোদিন কমবে না… ♾️💞`,
+            `আজ ভালোবাসি, কাল তোমাকে ভুলে যাবো—
+এমন ভালোবাসা আমি বাসি না… 💔
+তোমাকে ভালোবাসি মানে ❤️
+মৃত্যুর আগে অবধি তোমাকে ভালোবাসি 🕊️
+এবং শেষ নিঃশ্বাস পর্যন্ত
+ভালোবেসে যাবো… ♾️💞`,
+            `আমি জানি না তোমার জন্য ঠিক কী করতে পারবো… 🤍
+তবে এতোটুকু বলতে পারি তোমাকে 🥺
+আমি আমার জীবনের সবটা দিয়ে 💞
+সারাজীবন তোমাকে ভালোবেসে 🤗❤️
+আগলে রাখবো… ♾️🕊️`,
+            `জান গো…! 🥺💞
+তোমার মায়ায় পড়ে গেছি 🪄
+তোমায় অনেক ভালোবেসে ফেলেছি ❤️‍🔥
+জানিনা ভালোবাসা কাকে বলে 🤍
+তবে তুমি বিশ্বাস করো—
+তোমাকে ছাড়া আমার কিছুই ভালো লাগে না 😔
+দম বন্ধ হয়ে আসে 🫀💔
+খুব করে তোমাকে দেখতে ইচ্ছে করে 👀💞
+তোমার সাথে কথা বলতে ইচ্ছে করে 🗣️❤️
+তোমাকে হারিয়ে ফেলার ভয় 😢
+আমাকে প্রতিনিয়ত কাঁদিয়ে দেয়, জান গো
+গলা কাটা মুরগীর মতো 🥀💧
+আমি প্রতিনিয়ত তোমাকে পাওয়ার জন্য ছটফট করি 🥺🔥
+তুমি আমাকে কখনোই ছেড়ে যেও না 🙏💖
+আমি তোমাকে অনেক ভালোবাসি ❤️
+আমার নিজের থেকেও বেশি… ♾️💓`,
+            `তুমি কি জানো…? 🤍
+তুমি না থাকলে সবকিছুই ফাঁকা ফাঁকা লাগে 🌫️
+তুমি কথা না বললে মনটা কেমন যেন চুপচাপ হয়ে যায় 😔
+তোমার একটুখানি হাসি 😊
+একটুখানি খেয়াল 💞
+সবকিছু বদলে দেয় ✨
+তুমি না থাকলে
+আমার মনে হয় পাশে কেউ নেই 🥺
+তোমার জন্যই আমার এত অনুভব 💭
+এত ভাবনা 🤍
+তুমি না থাকলে
+নিজের কাছেই আমি অচেনা লাগে 😞
+তোমায় ছাড়া কিছুই ভালো লাগে না 💔
+তোমার গুরুত্বটা হয়তো
+কখনও পুরো বোঝাতে পারবো না…
+তবে এটুকু জানো 🤍
+তুমি আমার সবচেয়ে আপন 💖
+সবচেয়ে প্রিয়… ♾️🌙`,
+            `আমি সারাজীবন তোমার সাথে থাকতে চাই… ❤️♾️
+জানি রাস্তাটা এতটা সহজ হবে না 🛤️😔
+অনেক বাধা আসবে 🚧
+কিন্তু আমরা দুজন যদি ঠিক থাকি 🤝💞
+তাহলে সব বাধা পেরিয়ে ✨
+আমরা একসাথে থাকতে পারবো… 👫💖`,
+            `তোমায় ভালোবাসি…!! ❤️‍🔥
+ভালোবাসি বলেই একটু অধিকার খাটাই 🤍
+ভালোবাসি বলেই রাগ দেখাই 😠💞
+ভালোবাসি বলেই অভিমান করি 🥺
+হারানোর ভয় পাই বলেই আমি একটু possessive 🫶
+হ্যাঁ, আমি jealous 😔
+অন্য কারোর সাথে
+আমার মতো করে মিশলে
+সহ্য হয় না আমার 💔
+ভালোবাসি বলেই রাগাই 😤
+ভালোবাসি বলেই শাসনও করি 🤍
+হ্যাঁ, আমি জানি—
+সম্পর্ক কীভাবে টিকিয়ে রাখতে হয়… ♾️💖`,
+            `আমি কিভাবে…
+অন্য কাউকে ভালোবাসতে পারি..? 🥺
+যখন আমি প্রতিটা মুহূর্তে
+তোমাকে নিয়ে স্বপ্ন দেখি 🌙💭
+যখন আমি প্রতি মুহূর্তে
+তোমার অপেক্ষার প্রহর গুনি ⏳💞
+যখন আমার হৃদয় জুড়ে
+সব সময় তোমারই বিচরণ ❤️
+যখন আমি তোমার কথা ভেবে
+বোকার মতো হেসে উঠি 😊💓
+তখন আমি কিভাবে
+তোমার ভালোবাসা ছেড়ে যেতে পারি…!! 💔
+যখন তুমি সর্বদা
+আমার প্রার্থনায় থাকো 🤲🤍
+আমি কিভাবে তোমাকে ভুলে যাবো…? 😔
+আমি তোমার মায়ায় আবদ্ধ… 🪄♾️💖`,
+            `শোনো প্রিয়…!! 🥺💞
+জীবনে যাই হয়ে যাক
+আমাকে কখনোই ছেড়ে যেও না 🤝❤️
+তোমার মনে আমার জন্য
+যে জায়গাটা রয়েছে 🤍
+সেটা আর কাউকে দিও না… ♾️
+আর আমি যদি জীবনে
+কোনো ভুল করি 😔
+তাহলে সেটা তুমি শুধরে দিও 🤲💖
+তবুও তুমি আমার হয়েই থেকো…!! 🫶♾️`,
+            `তুমি সেই নারী 🤍
+যাকে আমি মোনাজাতে চেয়েছি 🤲✨
+তুমি সেই নারী
+যাকে নিয়ে আমি হাজারো স্বপ্ন দেখি 🌙💭
+তুমি সেই মহারানি 👑💖
+যাকে আমি অসম্ভব ভালোবাসি… ❤️‍🔥♾️`,
+            `জানো প্রিয়…!! 🥺💞
+খুব ইচ্ছে করে তোমাকে শক্ত করে জড়িয়ে ধরি 🤗❤️
+ইচ্ছে করে তোমার কাছে বসে
+মন–প্রাণ ভরে তোমাকেই দেখি 👀💖
+ইচ্ছে করে তোমার হাত ধরে
+একসাথে পথ চলি 🚶‍♂️🚶‍♀️✨
+ইচ্ছে করে তোমার কাছে বসে
+মন উজার করে তোমার সাথে কথা বলি 🗣️🤍
+কিন্তু কিছু করার নেই 😔
+চাইলেও এই ইচ্ছেগুলো এখন পূরণ করতে পারি না…
+কারণ আমাদের যে
+Long distance relationship 🌍💔
+তবুও যাই হোক 🤍
+দূর থেকেও আমাদের ভালোবাসা
+ভীষণ সুন্দর… 💖♾️🌙`,
+            `বুঝলে প্রিয়…!! 🥺💞
+কখনো যদি আমাদের মাঝে
+খুব বেশি ভুল বোঝাবুঝি হয় 😔
+প্লিজ আমাকে ছেড়ে যেও না… 🙏💔
+Just পাঁচটা মিনিট… ⏳🤍
+অপেক্ষা করে দেখবে 🥺
+আমি নিজেই
+আমার EGO সরিয়ে 🫶
+তোমার কাছেই ফিরে আসবো 💞
+বারবার SORRY বলে 🥹
+সব ঠিক মানিয়ে নেবো 🤍
+কারণ আমি
+তোমাকে হারাতে চাই না… 😢❤️
+জীবনের প্রতিটা মুহূর্ত ⏰
+আমি তোমাকেই পাশে চাই 🫂💖
+আমি তোমাকে ছাড়া
+থাকতে পারবো না… ♾️💔`,
+            `My Love 💖
+My everything 🫶
+My happiness 😊
+My life 🌍
+My hunny 🍯💞
+Meri jaan ❤️
+I really miss you a lot 😢💓
+Mujhe aapse yeh kehna hai… 🥺
+I LOVE YOU ❤️‍🔥
+Meri pyaari si jaan 💕
+Mujhe aapse bahut mohabbat hai ♾️
+Mujhe aapki bahut aadat ho chuki hai 🫂💖
+Main jab tak aapse baat na karun ☎️
+Sukoon nahi milta 😔
+Dil mein ek alag si bechaini hoti hai 💔
+Aap jab jab baat karte hain 🗣️💞
+Mujhe meri duniya
+bahut haseen lagti hai 🌈✨
+Main hamesha aapke saath
+rehna chahta hoon 👫💖
+Don’t leave me alone 🥺
+I can’t explain my feelings 😭
+I really, really love you ❤️‍🔥♾️`,
+            "Do You Love me? 🥺👉👈"
+        ];
+
+        // ঝরনা হিসেবে ঝরে পড়া আপনার রোমান্টিক লাইনগুলো
+        const phrases = [
+            "My Love Chandni 💖", "My everything Chandni 🫶", "My happiness Chandni 😊", "My life Chandni 🌍",
+            "My hunny Chandni 🍯💞", "Meri jaan Chandni ❤️", "My Wife Chandni 🌹", "My Soulmate Chandni 💝💞", "My Heartbeat Chandni 💓💗", "My Queen Chandni 👑💞", "I really miss you a lot 😢💓",
+            "I LOVE YOU ❤️‍🔥", "Meri pyaari si jaan 💕", "Mujhe aapse bahut mohabbat hai ♾️",
+            "Mujhe aapki bahut aadat ho chuki hai 🫂💖", "Sukoon nahi milta 😔", 
+            "Aapke saath rehna chahta hoon 👫💖", "I really, really love you ❤️‍🔥♾️"
+        ];
+
+        window.onload = () => { showStep(); };
+
+        function showStep() {
+            popup.style.display = 'block';
+            popupText.textContent = ""; 
+            nextBtn.style.opacity = "0";
+            nextBtn.style.pointerEvents = "none";
+            
+            let currentMsg = messages[currentStep];
+            let i = 0;
+
+            function type() {
+                if (i < currentMsg.length) {
+                    popupText.textContent += currentMsg.charAt(i);
+                    i++;
+                    popupText.scrollTop = popupText.scrollHeight; 
+                    setTimeout(type, 35); 
+                } else {
+                    nextBtn.style.opacity = "1";
+                    nextBtn.style.pointerEvents = "auto";
+                    nextBtn.innerText = (currentStep === messages.length - 1) ? "Yes, I Do! ❤️" : "পরের বার্তা ❤️";
+                }
+            }
+            type();
+        }
+
+        nextBtn.onclick = () => {
+            if (currentStep < messages.length - 1) {
+                currentStep++;
+                showStep();
+            } else {
+                popup.style.display = 'none';
+                startAnimation();
+            }
+        };
+
+        function startAnimation() {
+            heartCenter.style.display = 'block';
+            setInterval(createFountainText, 250);
+        }
+
+        function createFountainText() {
+            const span = document.createElement('span');
+            span.className = 'fountain-text';
+            span.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+            span.style.color = ['#ffffff', '#ffccd5', '#ffb3c1', '#ff4d6d', '#ff85a1', '#ff0a54'][Math.floor(Math.random() * 6)];
+            span.style.fontSize = (Math.random() * (17 - 13) + 13) + 'px';
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 280 + 150;
+            span.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+            span.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+            span.style.left = "50%";
+            span.style.top = "50%";
+            span.style.animation = `explode ${Math.random() * 2 + 3}s ease-out forwards`;
+
+            document.body.appendChild(span);
+            setTimeout(() => span.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
+
